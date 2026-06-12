@@ -1,0 +1,46 @@
+---
+description: 代码规范约束
+globs: ["src/**/*.{ts,tsx,vue,js,jsx}"]
+alwaysApply: true
+---
+
+# 代码规范
+
+## 命名规范
+- 组件文件：PascalCase（如 SmsCodeButton.vue / LoginPage.tsx）
+- 工具函数：camelCase（如 formatPhoneNumber.ts）
+- 常量：UPPER_SNAKE_CASE（如 MAX_RETRY_COUNT）
+- 类型/接口：PascalCase（如 LoginPayload / UserRecord）
+- CSS 类名：kebab-case 或 BEM（如 sms-code-button__input--error）
+
+## 组件规范
+- 每个组件只做一件事
+- Props 必须有 TypeScript 类型定义
+- 事件命名：on + 动词（如 onClick / onSubmit）
+- 组件内部状态用 useState / ref，跨组件状态用 store
+
+## 接口层规范
+- 统一在 src/api/ 目录下管理
+- 每个接口函数有明确的入参和返回类型
+- 请求错误统一在拦截器中处理
+- 接口函数命名：动词 + 名词（如 sendCode / loginByCode）
+
+## 状态管理规范
+- 客户端状态：Zustand / Pinia
+- 服务端状态：TanStack Query
+- 全局状态只放真正跨页面共享的数据
+- 组件内部状态优先，能不放全局就不放
+
+## 样式规范
+- 使用项目统一的 UI 组件库
+- 自定义样式写在组件同级 .module.css 或 scoped style 中
+- 颜色、间距、字体使用设计系统变量
+- 不允许硬编码 #hex 颜色值
+
+## 提交规范
+- feat: 新功能
+- fix: 修复
+- refactor: 重构
+- test: 测试
+- docs: 文档
+- chore: 构建/配置
